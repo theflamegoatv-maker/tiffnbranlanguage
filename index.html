@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Language Translator</title>
+
+<style>
+    body {
+        background: #0f0f14;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .container {
+        width: 520px;
+        background: #161622;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff6fd8;
+        margin-bottom: 15px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 90px;
+        margin-top: 10px;
+        background: #0f0f14;
+        color: white;
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 10px;
+        resize: none;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: #ff6fd8;
+        color: black;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    button:hover {
+        background: #ff8fe2;
+    }
+
+    .dictionary {
+        margin-top: 20px;
+        background: #0f0f14;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: left;
+        max-height: 260px;
+        overflow-y: auto;
+    }
+
+    .dictionary strong {
+        color: #ff6fd8;
+        font-size: 16px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Secret Translator</h1>
+
+    <textarea id="input" placeholder="Type here..."></textarea>
+
+    <button onclick="toSecret()">English → Secret</button>
+    <button onclick="toEnglish()">Secret → English</button>
+
+    <textarea id="output" placeholder="Result..." readonly></textarea>
+
+    <div class="dictionary">
+        <strong>Alphabet Meaning:</strong><br><br>
+        A = !<br>
+        B = ?<br>
+        C = &lt;<br>
+        D = $<br>
+        E = &amp;<br>
+        F = .<br>
+        G = "<br>
+        H = (<br>
+        I = ,<br>
+        J = 4<br>
+        K = 3<br>
+        L = 8<br>
+        M = 6<br>
+        N = 7<br>
+        O = 9<br>
+        P = /<br>
+        Q = :<br>
+        R = )<br>
+        S = 5<br>
+        T = ß<br>
+        U = ø<br>
+        V = ⸘<br>
+        W = ௹<br>
+        X = §<br>
+        Y = ©<br>
+        Z = ₾
+    </div>
+</div>
+
+<script>
+const toSecretMap = {
+    A:"!", B:"?", C:"<", D:"$", E:"&", F:".", G:"\"", H:"(",
+    I:",", J:"4", K:"3", L:"8", M:"6", N:"7", O:"9", P:"/",
+    Q:":", R:")", S:"5", T:"ß", U:"ø", V:"⸘", W:"௹",
+    X:"§", Y:"©", Z:"₾"
+};
+
+const toEnglishMap = {};
+for (let letter in toSecretMap) {
+    toEnglishMap[toSecretMap[letter]] = letter;
+}
+
+function toSecret() {
+    const text = document.getElementById("input").value.toUpperCase();
+    let result = "";
+
+    for (let char of text) {
+        result += toSecretMap[char] || char;
+    }
+
+    document.getElementById("output").value = result;
+}
+
+function toEnglish() {
+    const text = document.getElementById("input").value;
+    let result = "";
+
+    for (let char of text) {
+        result += toEnglishMap[char] || char;
+    }
+
+    document.getElementById("output").value = result;
+}
+</script>
+
+</body>
+</html>
